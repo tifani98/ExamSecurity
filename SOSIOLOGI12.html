@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UJIAN SOSIOLOGI12</title>
+  <style>
+    body, html { margin: 0; padding: 0; height: 100%; }
+    iframe { width: 100%; height: 100%; border: none; }
+  </style>
+  <script>
+    let warningCount = 0;
+    function showWarning(msg) {
+      warningCount++;
+      alert(msg);
+      if (warningCount >= 3) {
+        window.location.href = "../peringatan.html";
+      }
+    }
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        showWarning("⚠️ Jangan meninggalkan halaman ujian!");
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.ctrlKey || e.altKey || e.metaKey || e.key === "F12") {
+        e.preventDefault();
+        showWarning("⚠️ Shortcut keyboard dilarang!");
+      }
+    });
+    document.addEventListener("contextmenu", (e) => {
+      e.preventDefault();
+      showWarning("⚠️ Klik kanan dilarang!");
+    });
+  </script>
+</head>
+<body>
+  <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSde1uP6cyANHSX9Fq4i6LQzp5St8WQXUi__sY16OBLeVFTXew/viewform?usp=dialog" allowfullscreen></iframe>
+</body>
+</html>
